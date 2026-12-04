@@ -1025,7 +1025,7 @@ textarea,
 	max-width: 1050px;
 	border: 1px solid var(--border);
 	backdrop-filter: blur(50px);
-	box-shadow: 0 0 30px rgba(0, 0, 0, 1);
+	box-shadow: 0 0 30px var(--boxShadow);
 }
 
 .myselfPicture {
@@ -2445,4 +2445,145 @@ textarea,
 	.escapeMenuModeGrid {
 		grid-template-columns: 1fr;
 	}
+}
+
+.controllerTooltip {
+    position: fixed;
+    transform: translateY(-100%);
+
+    width: 250px;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    background: rgba(15, 15, 15, 0.95);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--secondary);
+    color: var(--primary);
+
+    text-align: left;
+    pointer-events: none;
+    z-index: 99999;
+}
+
+.controllerTooltip {
+    position: fixed;
+    transform: translateY(-100%);
+    width: 280px;
+    padding: 18px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--backgroundTooltip);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 10px 40px var(--shadowTooltip);
+    color: var(--primary);
+    text-align: left;
+    pointer-events: none;
+    z-index: 99999;
+    animation: controllerTooltipAppear 0.15s ease-out;
+}
+
+/* Title */
+
+.controllerTooltipTitle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding-bottom: 14px;
+    margin-bottom: 4px;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    color: var(--third);
+    border-bottom: 1px solid var(--borderTooltip);
+}
+
+/* Command row */
+
+.controllerCommand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 6px 8px;
+
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+
+    color: var(--primary);
+
+    white-space: nowrap;
+}
+
+/* Controller buttons */
+
+.controllerKey {
+    --key-color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--key-color);
+    border-radius: 50%;
+    background: color-mix(
+        in srgb,
+        var(--key-color) 10%,
+        transparent
+    );
+    color: var(--key-color);
+    font-size: 15px;
+    font-weight: 700;
+    text-shadow: 0 0 10px color-mix(
+        in srgb,
+        var(--key-color) 40%,
+        transparent
+    );
+}
+
+/* Xbox */
+.controllerKey.keyA {
+    --key-color: var(--A);
+}
+.controllerKey.keyB {
+    --key-color: var(--B);
+}
+.controllerKey.keyX {
+    --key-color: var(--X);
+}
+.controllerKey.keyY {
+    --key-color: var(--Y);
+}
+
+/* PlayStation */
+.controllerKey.keyCross {
+    --key-color: var(--cross);
+}
+.controllerKey.keyCircle {
+    --key-color: var(--circle);
+}
+.controllerKey.keySquare {
+    --key-color: var(--square);
+}
+.controllerKey.keyTriangle {
+    --key-color: var(--triangle);
+}
+
+/* Appearance animation */
+@keyframes controllerTooltipAppear {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }

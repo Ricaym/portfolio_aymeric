@@ -5,6 +5,10 @@ import {
 	Play,
 	X,
 } from "lucide-react";
+import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
+
+
 
 export default function EscapeMenu({
 	isOpen,
@@ -13,6 +17,35 @@ export default function EscapeMenu({
 	controlMode,
 	onControlModeChange,
 }) {
+
+	const [tooltipVisible, setTooltipVisible] = useState(false);
+
+	const [tooltipPosition, setTooltipPosition] = useState({
+		x: 0,
+		y: 0,
+	});
+
+	const handleMouseMove = (event) => {
+		setTooltipPosition({
+			x: event.clientX,
+			y: event.clientY,
+		});
+	};
+
+	const handleMouseEnter = (event) => {
+		handleMouseMove(event);
+		setTooltipVisible(true);
+	};
+
+	const handleMouseLeave = () => {
+		setTooltipVisible(false);
+	};
+
+	useEffect(() => {
+		if (!isOpen) {
+			setTooltipVisible(false);
+		}
+	}, [isOpen]);
 	if (!isOpen) return null;
 
 	return (
@@ -53,9 +86,9 @@ export default function EscapeMenu({
 						<Play size={22} />
 
 						<span>
-							<strong>Reprendre</strong>
+							<strong>Resume</strong>
 							<small>
-								Retourner à l’écran actuel
+								Stay on the actual screen
 							</small>
 						</span>
 					</button>
@@ -69,28 +102,27 @@ export default function EscapeMenu({
 
 						<span>
 							<strong>
-								Retour à l’accueil
+								Home
 							</strong>
 
 							<small>
-								Revenir à l’écran de démarrage
+								Go back to start screen
 							</small>
 						</span>
 					</button>
 
 					<div className="escapeMenuSection">
 						<span className="escapeMenuSectionTitle">
-							Mode de contrôle
+							Input mode
 						</span>
 
 						<div className="escapeMenuModeGrid">
 							<button
 								type="button"
-								className={`escapeMenuMode ${
-									controlMode === "mouse"
-										? "active"
-										: ""
-								}`}
+								className={`escapeMenuMode ${controlMode === "mouse"
+									? "active"
+									: ""
+									}`}
 								onClick={() =>
 									onControlModeChange(
 										"mouse"
@@ -98,25 +130,53 @@ export default function EscapeMenu({
 								}
 							>
 								<MousePointer2 size={24} />
-								<span>Souris</span>
+								<span>Mouse & Keyboard</span>
 							</button>
 
 							<button
 								type="button"
-								className={`escapeMenuMode ${
-									controlMode === "gamepad"
-										? "active"
-										: ""
-								}`}
-								onClick={() =>
-									onControlModeChange(
-										"gamepad"
-									)
-								}
+								className={`escapeMenuMode ${controlMode === "gamepad" ? "active" : ""
+									}`}
+								onClick={() => onControlModeChange("gamepad")}
+								onMouseEnter={handleMouseEnter}
+								onMouseMove={handleMouseMove}
+								onMouseLeave={handleMouseLeave}
 							>
 								<Gamepad2 size={24} />
-								<span>Manette</span>
+								<span>Controller</span>
 							</button>
+
+							{tooltipVisible && createPortal(
+								<div
+									className="controllerTooltip"
+									role="tooltip"
+									style={{
+										left: tooltipPosition.x + 25,
+										top: tooltipPosition.y - 25,
+									}}
+								>
+									<span className="controllerCommand">
+										<span className="controllerKey keyA">A</span>/<span className="controllerKey keyCross">X</span>
+										<span>Select / Interact</span>
+									</span>
+
+									<span className="controllerCommand">
+										<span className="controllerKey keyB">B</span>/<span className="controllerKey keyCircle">O</span>
+										<span>Close menu</span>
+									</span>
+
+									<span className="controllerCommand">
+										<span className="controllerKey">L3</span>
+										<span>Move cursor</span>
+									</span>
+
+									<span className="controllerCommand">
+										<span className="controllerKey">☰</span>
+										<span>Open pause menu</span>
+									</span>
+								</div>,
+								document.body
+							)}
 						</div>
 					</div>
 				</div>
