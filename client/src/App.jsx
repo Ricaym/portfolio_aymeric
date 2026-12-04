@@ -279,7 +279,7 @@ function App() {
 
 		setTimeout(() => {
 			setStep(destination);
-		}, 1);
+		}, 2000);
 	};
 
 	const goBack = () => {

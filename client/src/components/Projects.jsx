@@ -17,6 +17,7 @@ import { FaGithub } from "react-icons/fa";
 import "../index.css";
 import BackButton from "./BackButton";
 import { getGithubData } from "../services/githubApi";
+import LoadingScreen from "./LoadingScreen";
 
 function formatNumber(value = 0) {
 	return new Intl.NumberFormat("fr-FR").format(value);
@@ -275,14 +276,7 @@ export default function Projects({ onBack }) {
 	);
 
 	if (loading) {
-		return (
-			<div className="ProjectSection">
-				<div className="github-state">
-					<LoaderCircle className="github-loader" size={34} />
-					<p>Chargement des données GitHub…</p>
-				</div>
-			</div>
-		);
+		return <LoadingScreen />;
 	}
 
 	if (error || !profile) {
